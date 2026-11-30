@@ -1,0 +1,56 @@
+{
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "payer": "0xb545a45454754d5c8687231B52704cc689D2739d",
+  "spent_uusdc": 830000,
+  "delivered": 83,
+  "not_delivered": 17,
+  "cves": [
+    "CVE-2020-9377",
+    "CVE-2019-4716",
+    "CVE-2017-9822",
+    "CVE-2020-16846",
+    "CVE-2021-22941",
+    "CVE-2019-5825",
+    "CVE-2017-0262",
+    "CVE-2020-0688",
+    "CVE-2021-22899",
+    "CVE-2025-14733",
+    "CVE-2020-35476",
+    "CVE-2019-2842",
+    "CVE-2017-18424",
+    "CVE-2021-31813",
+    "CVE-2017-10129",
+    "CVE-2016-6539",
+    "CVE-2017-5144",
+    "CVE-2016-0037",
+    "CVE-2019-0791",
+    "CVE-2017-1000373"
+  ],
+  "miners": [
+    {
+      "id": "190057",
+      "name": "Vuln Ghsa Advisory",
+      "host": "api.osv.dev"
+    },
+    {
+      "id": "73003",
+      "name": "GitHub Advisories npm CVSS",
+      "host": "omni-chat.13.237.89.59.sslip.io"
+    },
+    {
+      "id": "5530",
+      "name": "Telegraph Verity Intelligence",
+      "host": "telegraph-verity-intelligence-api.onrender.com"
+    },
+    {
+      "id": "302",
+      "name": "ChainSight \u2014 Universal Intelligence & Data Oracle",
+      "host": "hub.shadrakbessanh.me"
+    },
+    {
+      "id": "190053",
+      "name": "Vuln Alpine Secdb",
+      "host": "secdb.alpinelinux.org"
+    }
+  ]
+}

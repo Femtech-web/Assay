@@ -1,0 +1,19 @@
+# The official kit and the Foundation Model are fetched at pinned versions (make kit, make foundation)
+/kit/
+/foundation/
+# Local work
+/.venv/
+__pycache__/
+*.pyc
+/runs/
+/data/cache/
+/.secrets/
+/private-notes/
+.DS_Store
+# Packages under packages/ ARE committed: each registration points at a commit-pinned raw URL.
+
+# The executor image context is staged by make executor-context
+/deploy/executor/context/
+/deploy/executor/public/
+/deploy/executor/node_modules/
+/deploy/executor/.wrangler/

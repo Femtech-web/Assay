@@ -1,0 +1,31 @@
+[project]
+name = "assay"
+version = "0.1.0"
+description = "An evaluator adapter for Telegraph's VULNERABILITY_TRIAGE intent, trained on pairs grounded in real vulnerability records."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  # The official kit's training and export stack (kit/requirements.txt); exact versions live in uv.lock
+  "torch>=2.5",
+  "transformers>=4.48,<5",
+  "peft>=0.13",
+  "numpy>=2.0",
+  "pyyaml>=6.0",
+  # Assay's own pipeline
+  "httpx>=0.27",
+  "pydantic>=2.9",
+  "tokenizers>=0.20",
+  "eth-account>=0.13",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.uv]
+package = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

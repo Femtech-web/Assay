@@ -1,0 +1,46 @@
+{
+  "facts": "74824f17fd686474c0a461e303b424eb90ffbca074620e8352f727088567b49c",
+  "seed": 17,
+  "train": {
+    "pairs": 23772,
+    "sha256": "d8813081454e9936d88c8a5fe35329421d7fb5719b354cd92ddfcceefe46ee6f"
+  },
+  "test": {
+    "pairs": 4227,
+    "sha256": "54a95bf61f571836251458641d46d03e11e4e3de862a8568aaa6f0cf3dc71e3c"
+  },
+  "faults": {
+    "shifted_score": 7364,
+    "severity_mismatch": 4084,
+    "vector_mismatch": 2435,
+    "epss_as_score": 1816,
+    "irrelevant": 1755,
+    "contradiction": 1713,
+    "wrong_id": 1707,
+    "v2_score": 1595,
+    "same_product_record": 1584,
+    "no_score": 1337,
+    "wrong_details": 1113,
+    "scale_error": 1019,
+    "cna_score": 418,
+    "v4_score": 59
+  },
+  "question_styles": {
+    "described": 10745,
+    "score": 3558,
+    "chat": 2862,
+    "nvd": 2831,
+    "json": 2826,
+    "triage": 2790,
+    "id": 2387
+  },
+  "answer_styles": {
+    "json_rich": 5520,
+    "prose": 4105,
+    "line": 4046,
+    "report": 4006,
+    "markdown": 3986,
+    "bullets": 3919,
+    "json_min": 2417
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "built_on": "2026-11-26",
+  "seed": 7,
+  "nvd_years": [
+    2016,
+    2026
+  ],
+  "records": 17830,
+  "kev_listed": 1600,
+  "not_listed": 16230,
+  "records_sha256": "74824f17fd686474c0a461e303b424eb90ffbca074620e8352f727088567b49c",
+  "sources": [
+    {
+      "name": "CISA KEV",
+      "catalog_version": "2026.11.25",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "sha256": "a76360009e4a65794a2b8073df5475f7a787a3bb83c3bfad2b0c3434a067631a",
+      "bytes": 1898186,
+      "retrieved_at": "2026-11-25T22:17:23+00:00"
+    },
+    {
+      "name": "FIRST EPSS",
+      "model_version": "v2026.06.15",
+      "url": "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz",
+      "sha256": "741a237a9989a939bb7afa52ac00f5f69da0ce54bc3fb17646028193286146ee",
+      "bytes": 2863319,
+      "retrieved_at": "2026-11-25T22:17:26+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2016",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2016.json.gz",
+      "sha256": "93b25534a5a64797692c8971fbc10e800c74a67652000e4bf57213342d2ece90",
+      "bytes": 5172328,
+      "retrieved_at": "2026-11-25T22:17:29+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2017",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2017.json.gz",
+      "sha256": "62555e61fcfe432897b5a34bc04938911d6a604808f06acb1c3e61ffabe9f162",
+      "bytes": 7709779,
+      "retrieved_at": "2026-11-25T22:17:32+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2018",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.json.gz",
+      "sha256": "fcf4c12e2a787a2d79b30c9b3a95616850b778372aea769fc94b4e0b0b119e41",
+      "bytes": 8274563,
+      "retrieved_at": "2026-11-25T22:17:40+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2019",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.json.gz",
+      "sha256": "c8aa7208a3378f0cfdc2359f3a293c9f8e2ae393ac0f619176fa8efa41afe212",
+      "bytes": 10203725,
+      "retrieved_at": "2026-11-25T22:17:48+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2020",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.json.gz",
+      "sha256": "7f1bf8485f041b80a2498a993bec49c90464fedb40b87aa2038d9e26f8376489",
+      "bytes": 14018266,
+      "retrieved_at": "2026-11-25T22:17:54+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2021",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.json.gz",
+      "sha256": "ba92e3b1001d2804f16d44e32796ade4349521e9594bc25cfe8c6c86500d1364",
+      "bytes": 16873049,
+      "retrieved_at": "2026-11-25T22:18:03+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2022",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.json.gz",
+      "sha256": "bde06d31cb9fb70b21d9e1ebcfb54f8c4f4b8aeef03b10c9b9891f83c58dbdb3",
+      "bytes": 18468418,
+      "retrieved_at": "2026-11-25T22:18:16+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2023",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.json.gz",
+      "sha256": "c5cbffadba7d4b3e58f9b3b75a4c60da01dfd29942ee39977241d83b72a073b7",
+      "bytes": 20330581,
+      "retrieved_at": "2026-11-25T22:18:27+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2024",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.json.gz",
+      "sha256": "859711932aefa199435877884649f2434ea44c9e7077ac2ec05a80332a3bcd4d",
+      "bytes": 25178584,
+      "retrieved_at": "2026-11-25T22:18:39+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2025",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.json.gz",
+      "sha256": "b5e8b5bec2cc03770657e79f499fdac884dfa1e630f715029cc90db3bb5ce956",
+      "bytes": 25918030,
+      "retrieved_at": "2026-11-25T22:18:51+00:00"
+    },
+    {
+      "name": "NVD CVE feed 2026",
+      "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.json.gz",
+      "sha256": "81cb5c9a2b9814e44fb1fa129f9442b5b76b007104b7db9848e42347631524e6",
+      "bytes": 49030023,
+      "retrieved_at": "2026-11-25T22:20:07+00:00"
+    }
+  ]
+}

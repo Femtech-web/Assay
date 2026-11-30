@@ -1,0 +1,41 @@
+{
+  "facts": "5ff32ab84a784c18121a0c8817306d1e85a2e20d9cb9528f82805102fceadd5a",
+  "seed": 11,
+  "train": {
+    "pairs": 3398,
+    "sha256": "de6c794c5246986ece0d11eb09e867fc48a0cb9445258c3ce167adf3ab66c23e"
+  },
+  "test": {
+    "pairs": 602,
+    "sha256": "418e660ac0a516688cc5294dde434e969e2f0827e72054a599964c24788906ea"
+  },
+  "faults": {
+    "shifted_score": 961,
+    "epss_as_score": 458,
+    "contradiction": 437,
+    "severity_mismatch": 436,
+    "vector_mismatch": 389,
+    "wrong_id": 384,
+    "v2_score": 255,
+    "no_score": 215,
+    "same_product_record": 199,
+    "scale_error": 190,
+    "cna_score": 66,
+    "v4_score": 10
+  },
+  "question_styles": {
+    "described": 1122,
+    "score": 740,
+    "triage": 570,
+    "json": 548,
+    "nvd": 542,
+    "id": 478
+  },
+  "answer_styles": {
+    "json_rich": 1000,
+    "prose": 815,
+    "line": 788,
+    "bullets": 778,
+    "json_min": 619
+  }
+}

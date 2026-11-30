@@ -1,0 +1,14 @@
+{
+  "answers": "data/miner-answers/2026-11-25",
+  "labels": {
+    "correct": 51,
+    "irrelevant": 24,
+    "missing": 8
+  },
+  "pairs": 32,
+  "sha256": "751d1c4d7567e40226791f4d4ecdcff20c9afeed92bb62dccd0afc62a3b1bd45",
+  "faults": {
+    "missing": 8,
+    "irrelevant": 24
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "from": "data/pairs/v4",
+  "tokenizer": "minicheck-deberta-v3-large-512-v1 (sha256 8bfb874b\u2026)",
+  "train": {
+    "pairs": 23771,
+    "dropped": 1,
+    "sha256": "6ebb54b18aa49dc6653b2bb6046308c40850f9ad537aec7e76a0ae8339181f5d",
+    "tokens_p50": 138,
+    "tokens_p99": 323,
+    "tokens_max": 505
+  },
+  "test": {
+    "pairs": 4227,
+    "dropped": 0,
+    "sha256": "54a95bf61f571836251458641d46d03e11e4e3de862a8568aaa6f0cf3dc71e3c",
+    "tokens_p50": 137,
+    "tokens_p99": 300,
+    "tokens_max": 421
+  }
+}

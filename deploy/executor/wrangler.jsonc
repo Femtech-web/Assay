@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "assay-executor",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  // The registered package, served unchanged at /packages/<keccak>.safetensors (the node downloads it and checks the
+  // keccak). Static assets answer GET only, so every POST still reaches the Worker.
+  "assets": { "directory": "./public" },
+  "preview_urls": false,
+  "containers": [
+    {
+      "class_name": "Executor",
+      "image": "./Dockerfile",
+      // 2 vCPU, 8 GiB: the executor needs about 4.2 GB and is refused under a 4 GB limit.
+      "instance_type": "standard-4",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "EXECUTOR", "class_name": "Executor" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Executor"] }],
+  "observability": { "enabled": true }
+}
