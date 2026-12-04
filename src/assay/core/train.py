@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--device", choices=("auto", "mps", "cpu"), default="auto")
-    p.add_argument("--kit", default="kit", help="the kit checkout to train with (kit-v2 for MiniCheck lora-v2)")
+    p.add_argument("--kit", default="kit-v2", help="the kit checkout to train with")
     a, kit_args = p.parse_known_args()
     sys.path.insert(0, str(ROOT / a.kit))
     import torch

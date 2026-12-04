@@ -1,3 +1,5 @@
+> **Historical.** This is the plan as written on 25 November 2026, for the ModernBERT `lora-v1` format. Telegraph moved Evaluators to MiniCheck-DeBERTa-v3-Large (`lora-v2`) on 28 November, and v5 was built for it. The [README](../README.md) describes what was built and how it did.
+
 # Build 3: evaluator adapter, plan (25 Nov 2026)
 
 Goal: take the champion seat on an open judgment intent with a margin wide enough to hold it, and keep it.

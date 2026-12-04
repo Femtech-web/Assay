@@ -29,8 +29,8 @@ kit:
 	@git -C kit-v2 fetch -q origin && git -C kit-v2 checkout -q -f $(KIT_COMMIT)
 	@cd kit-v2 && ./scripts/download-foundation.sh foundation
 	@mkdir -p runs/bin-v2 && cd kit-v2 && go build -o ../runs/bin-v2/ ./cmd/adapterbuild ./cmd/adapterexec
-	@[ -x $(KITPY) ] || python3.12 -m venv kit-v2/.venv
-	@$(KITPY) -m pip install -q -r kit-v2/requirements.txt && $(KITPY) -m pip install -q -e . --no-deps
+	@[ -x $(KITPY) ] || uv venv -q --python 3.12 kit-v2/.venv
+	@uv pip install -q --python $(KITPY) -r kit-v2/requirements.txt && uv pip install -q --python $(KITPY) -e . --no-deps
 	@echo "kit at $$(git -C kit-v2 rev-parse HEAD), tools in runs/bin-v2"
 
 test:
