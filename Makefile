@@ -1,54 +1,57 @@
 # Assay: one target per stage. Every stage reads pinned inputs and writes hashed outputs.
-.PHONY: help kit foundation base env test facts executor-context
+.PHONY: help env kit test facts train package executor-context local-executor preflight
 
 KIT_REPO   := https://github.com/telegraphprotocol/telegraph-wasm-baseline.git
-KIT_COMMIT := 1ed063e2f0066cfaf0e124d66ec6a17b7a6121fd
-FOUNDATION := https://github.com/telegraphprotocol/telegraph-foundation/releases/download/modernbert-base-lora16-v1
-FOUNDATION_FILES := foundation.json tokenizer.json foundation_engine.wasm foundation_lora_fp32.onnx
+KIT_COMMIT := a2f02cd52bff4e2969d5db01658806a2daa22cf5
+ENGINE_SHA256 := 7927d9c857e575ac21b3f2a7b6d5b2fa0d1af8f2c8dd68ef75078ff56ef9a5e8
+INTENT  := VULNERABILITY_TRIAGE
+PAIRS   ?= data/pairs/v5
+RUN     ?= runs/v5
+KITPY   := kit-v2/.venv/bin/python
+EXECUTOR ?= https://assay-executor.truly-learning-app.workers.dev
 
 help:
-	@echo "kit         clone the official adapter kit at $(KIT_COMMIT)"
-	@echo "foundation  download the pinned Foundation Model release and verify SHA256SUMS"
-	@echo "base        the training base: ModernBERT-base weights (hash-checked) with the node's tokenizer"
-	@echo "env         install the Python environment (uv)"
-	@echo "test        run the test suite"
-	@echo "facts       snapshot the vulnerability records (CISA KEV, FIRST EPSS, NVD)"
-
-kit:
-	@if [ ! -d kit/.git ]; then git clone -q $(KIT_REPO) kit; fi
-	@git -C kit fetch -q origin && git -C kit checkout -q -f $(KIT_COMMIT)
-	@# The kit's offline catalog lists VULNERABILITY_TRIAGE as hybrid; the node classes and tests it as judgment, and every
-	@# package it has evaluated for the intent declares judgment. The patch corrects the offline builder only.
-	@git -C kit apply ../kit-patches/vulnerability-triage-is-judgment.patch
-	@# The trainer's closing hint names an undefined variable, so a finished run exits with an error.
-	@git -C kit apply ../kit-patches/train-adapter-next-steps-variable.patch
-	@cd kit && go build -o ../runs/bin/ ./cmd/adapterbuild ./cmd/adapterexec
-	@echo "kit at $$(git -C kit rev-parse HEAD) + kit-patches, tools in runs/bin"
-
-foundation:
-	@mkdir -p foundation
-	@cd foundation && curl -fsSL -O $(FOUNDATION)/SHA256SUMS
-	@cd foundation && for f in $(FOUNDATION_FILES); do [ -f $$f ] || curl -fsSL -O $(FOUNDATION)/$$f; done
-	@cd foundation && shasum -a 256 -c --ignore-missing SHA256SUMS
-
-# The kit's exporter refuses a run whose tokenizer is not the node's, so training loads ModernBERT-base's weights with
-# the foundation's tokenizer.json beside them.
-BASE_SHA256 := 340ac08b74eef0d7bdec2d7981a6a3d4249bf0e6aab60634b72ad02c2b8023a9
-base: foundation
-	@uv run python -c "from huggingface_hub import snapshot_download as d; print(d('answerdotai/ModernBERT-base', allow_patterns=['config.json', 'model.safetensors', 'tokenizer_config.json', 'special_tokens_map.json']))" > runs/.base-snapshot
-	@mkdir -p runs/base/ModernBERT-base
-	@cp -L $$(cat runs/.base-snapshot)/config.json $$(cat runs/.base-snapshot)/model.safetensors $$(cat runs/.base-snapshot)/tokenizer_config.json $$(cat runs/.base-snapshot)/special_tokens_map.json runs/base/ModernBERT-base/
-	@cp foundation/tokenizer.json runs/base/ModernBERT-base/tokenizer.json
-	@echo "$(BASE_SHA256)  runs/base/ModernBERT-base/model.safetensors" | shasum -a 256 -c
+	@echo "env               install Assay's own environment (uv)"
+	@echo "kit               the official kit at $(KIT_COMMIT), the MiniCheck 512 release, adapterbuild/adapterexec, the kit's venv"
+	@echo "test              run the test suite"
+	@echo "facts             snapshot the vulnerability records (CISA KEV, FIRST EPSS, NVD)"
+	@echo "train             train on PAIRS=$(PAIRS) into RUN=$(RUN) (MPS when available)"
+	@echo "package           export RUN as a lora-v2 package and score it with the node's engine"
+	@echo "executor-context  stage the executor image for PACKAGE=<.safetensors>"
+	@echo "local-executor    the node's executor, locally on :8099, for PACKAGE=<.safetensors>"
+	@echo "preflight         every check the node makes, against EXECUTOR=$(EXECUTOR), without registering"
 
 env:
 	uv sync
+
+kit:
+	@if [ ! -d kit-v2/.git ]; then git clone -q $(KIT_REPO) kit-v2; fi
+	@git -C kit-v2 fetch -q origin && git -C kit-v2 checkout -q -f $(KIT_COMMIT)
+	@cd kit-v2 && ./scripts/download-foundation.sh foundation
+	@mkdir -p runs/bin-v2 && cd kit-v2 && go build -o ../runs/bin-v2/ ./cmd/adapterbuild ./cmd/adapterexec
+	@[ -x $(KITPY) ] || python3.12 -m venv kit-v2/.venv
+	@$(KITPY) -m pip install -q -r kit-v2/requirements.txt && $(KITPY) -m pip install -q -e . --no-deps
+	@echo "kit at $$(git -C kit-v2 rev-parse HEAD), tools in runs/bin-v2"
 
 test:
 	uv run pytest -q
 
 facts:
 	uv run python -m assay.domains.vuln_triage.facts.snapshot
+
+# One epoch of 23,771 pairs takes about 8 hours on an M-series GPU; caffeinate keeps the machine awake.
+train:
+	caffeinate -i $(KITPY) -m assay.core.train --device mps --kit kit-v2 -- --intent $(INTENT) \
+	  --data $(PAIRS)/train.jsonl --test-data $(PAIRS)/test.jsonl --out $(RUN) \
+	  --epochs 1 --max-length 512 --lora-rank 16 --lora-alpha 32 --lr 2e-4
+
+package:
+	$(KITPY) kit-v2/tools/minicheck/export_adapter.py --peft $(RUN)/adapter --manifest kit-v2/foundation/foundation.json \
+	  --class hybrid --intent $(INTENT) --max-tokens 512 --out $(RUN)/$(INTENT).safetensors
+	runs/bin-v2/adapterbuild lora --intent $(INTENT) --package $(RUN)/$(INTENT).safetensors \
+	  --foundation kit-v2/foundation/foundation.json --score --engine kit-v2/foundation/foundation_engine.wasm \
+	  --engine-hash $(ENGINE_SHA256)
+	@echo "keccak $$(cast keccak < $(RUN)/$(INTENT).safetensors)"
 
 # Stages the executor image: the kit's source (built for linux/amd64 inside the image), the pinned MiniCheck release
 # files, and PACKAGE.
@@ -62,3 +65,17 @@ executor-context:
 	@rm -f deploy/executor/public/packages/*.safetensors
 	@cp $(PACKAGE) deploy/executor/public/packages/$$(cast keccak < $(PACKAGE)).safetensors
 	@echo "staged $(PACKAGE) keccak $$(cast keccak < deploy/executor/context/package.safetensors 2>/dev/null || echo '(cast missing)')"
+
+# The executor the node calls, run locally on the same package: preflight compares the two bit for bit.
+local-executor:
+	@test -n "$(PACKAGE)" || (echo "PACKAGE=<path to the .safetensors being registered>" && exit 1)
+	FOUNDATION_MODEL_PATH=kit-v2/foundation/foundation.json FOUNDATION_MODEL_HASH=675c4647469e021e184631ad5bf2b68ca518fcdc192100eee439a420a757300c \
+	FOUNDATION_MODEL_VERSION=minicheck-deberta-v3-large FOUNDATION_ENGINE_WASM_PATH=kit-v2/foundation/foundation_engine.wasm \
+	FOUNDATION_ENGINE_WASM_HASH=$(ENGINE_SHA256) runs/bin-v2/adapterexec --package $(PACKAGE) --listen 127.0.0.1:8099
+
+# Without --send nothing is signed; add it (python -m assay.core.register ... --send) to register.
+preflight:
+	@test -n "$(PACKAGE)" || (echo "PACKAGE=<path to the .safetensors being registered>" && exit 1)
+	uv run python -m assay.core.register --keyfile .secrets/assay-registrar.json --package $(PACKAGE) \
+	  --package-url $(EXECUTOR)/packages/$$(cast keccak < $(PACKAGE)).safetensors \
+	  --runnable-url $(EXECUTOR)/runnable --local-url http://127.0.0.1:8099/runnable --pairs $(PAIRS)/test.jsonl

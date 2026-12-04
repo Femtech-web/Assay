@@ -12,8 +12,11 @@ import argparse
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 import httpx
+
+from .net import pin_dns
 
 NODE = "https://devnode.telegraphprotocol.com"
 DECIDED = {"canonical", "rejected", "replaced", "deactivated"}
@@ -39,6 +42,7 @@ def main() -> None:
     p.add_argument("--forever", action="store_true")
     p.add_argument("--log", type=Path, default=ROOT / "runs" / "registrations.log")
     a = p.parse_args()
+    pin_dns(*{urlparse(u).hostname for u in (NODE, *a.warm)})
     seen: dict[int, str] = {}
     while True:
         try:

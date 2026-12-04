@@ -1,9 +1,11 @@
-# The official kit and the Foundation Model are fetched at pinned versions (make kit, make foundation)
+# The official kit (with its Foundation Model files) is fetched at a pinned commit by make kit
 /kit/
+/kit-v2/
 /foundation/
 # Local work
 /.venv/
 __pycache__/
+*.egg-info/
 *.pyc
 /runs/
 /data/cache/
